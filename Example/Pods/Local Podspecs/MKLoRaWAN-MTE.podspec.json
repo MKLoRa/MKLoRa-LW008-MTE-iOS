@@ -26,7 +26,7 @@
   "subspecs": [
     {
       "name": "CTMediator",
-      "source_files": "MKLoRaWAN-MTE/Classes/CTMediator/**",
+      "source_files": "MKLoRaWAN-MTE/Classes/CTMediator/**/*.{h,m}",
       "dependencies": {
         "MKBaseModuleLibrary": [
 
@@ -38,6 +38,7 @@
     },
     {
       "name": "DatabaseManager",
+      "source_files": "MKLoRaWAN-MTE/Classes/DatabaseManager/**/*.{h,m}",
       "dependencies": {
         "MKBaseModuleLibrary": [
 
@@ -45,21 +46,11 @@
         "FMDB": [
 
         ]
-      },
-      "subspecs": [
-        {
-          "name": "SyncDatabase",
-          "source_files": "MKLoRaWAN-MTE/Classes/DatabaseManager/SyncDatabase/**"
-        },
-        {
-          "name": "LogDatabase",
-          "source_files": "MKLoRaWAN-MTE/Classes/DatabaseManager/LogDatabase/**"
-        }
-      ]
+      }
     },
     {
       "name": "SDK",
-      "source_files": "MKLoRaWAN-MTE/Classes/SDK/**",
+      "source_files": "MKLoRaWAN-MTE/Classes/SDK/**/*.{h,m}",
       "dependencies": {
         "MKBaseBleModule": [
 
@@ -68,7 +59,7 @@
     },
     {
       "name": "Target",
-      "source_files": "MKLoRaWAN-MTE/Classes/Target/**",
+      "source_files": "MKLoRaWAN-MTE/Classes/Target/**/*.{h,m}",
       "dependencies": {
         "MKLoRaWAN-MTE/Functions": [
 
@@ -77,7 +68,7 @@
     },
     {
       "name": "ConnectModule",
-      "source_files": "MKLoRaWAN-MTE/Classes/ConnectModule/**",
+      "source_files": "MKLoRaWAN-MTE/Classes/ConnectModule/**/*.{h,m}",
       "dependencies": {
         "MKLoRaWAN-MTE/SDK": [
 
@@ -89,6 +80,7 @@
     },
     {
       "name": "Expand",
+      "source_files": "MKLoRaWAN-MTE/Classes/Expand/**/*.{h,m}",
       "dependencies": {
         "MKBaseModuleLibrary": [
 
@@ -96,16 +88,11 @@
         "MKCustomUIModule": [
 
         ]
-      },
-      "subspecs": [
-        {
-          "name": "TextButtonCell",
-          "source_files": "MKLoRaWAN-MTE/Classes/Expand/TextButtonCell/**"
-        }
-      ]
+      }
     },
     {
       "name": "Functions",
+      "source_files": "MKLoRaWAN-MTE/Classes/Functions/**/*.{h,m}",
       "dependencies": {
         "MKLoRaWAN-MTE/SDK": [
 
@@ -143,620 +130,7 @@
         "iOSDFULibrary": [
           "4.13.0"
         ]
-      },
-      "subspecs": [
-        {
-          "name": "AboutPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/AboutPage/Controller/**"
-            }
-          ]
-        },
-        {
-          "name": "AuxiliaryPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/AuxiliaryPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/DownlinkPage/Controller": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/VibrationPage/Controller": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/ManDownPage/Controller": [
-
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "AxisSettingPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/AxisSettingPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/AxisSettingPage/Model": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/AxisSettingPage/Model/**"
-            }
-          ]
-        },
-        {
-          "name": "BatteryConsumptionPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/BatteryConsumptionPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/BatteryConsumptionPage/Model": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/BatteryConsumptionPage/View": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/BatteryConsumptionPage/Model/**"
-            },
-            {
-              "name": "View",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/BatteryConsumptionPage/View/**"
-            }
-          ]
-        },
-        {
-          "name": "BleFixPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/BleFixPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/BleFixPage/Model": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/BleFixPage/View": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/FilterByRawDataPage": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/BleFixPage/Model/**"
-            },
-            {
-              "name": "View",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/BleFixPage/View/**"
-            }
-          ]
-        },
-        {
-          "name": "BleSettingsPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/BleSettingsPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/BleSettingsPage/Model": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/BleSettingsPage/View": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/BleSettingsPage/Model/**"
-            },
-            {
-              "name": "View",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/BleSettingsPage/View/**"
-            }
-          ]
-        },
-        {
-          "name": "DebuggerPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/DebuggerPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/DebuggerPage/View": [
-
-                ]
-              }
-            },
-            {
-              "name": "View",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/DebuggerPage/View/**"
-            }
-          ]
-        },
-        {
-          "name": "DeviceInfoPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/DeviceInfoPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/DeviceInfoPage/Model": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/UpdatePage/Controller": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/SelftestPage/Controller": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/DebuggerPage/Controller": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/BatteryConsumptionPage/Controller": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/DeviceInfoPage/Model/**"
-            }
-          ]
-        },
-        {
-          "name": "DeviceModePage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/DeviceModePage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/DeviceModePage/Model": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/DeviceModePage/Model/**"
-            }
-          ]
-        },
-        {
-          "name": "DeviceSettingPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/DeviceSettingPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/DeviceSettingPage/Model": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/SynDataPage/Controller": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/IndicatorSettingsPage/Controller": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/DeviceInfoPage/Controller": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/OnOffSettingsPage/Controller": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/DeviceSettingPage/Model/**"
-            }
-          ]
-        },
-        {
-          "name": "DownlinkPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/DownlinkPage/Controller/**"
-            }
-          ]
-        },
-        {
-          "name": "FilterByRawDataPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/FilterByRawDataPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/FilterByRawDataPage/Model": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/FilterByRawDataPage/Model/**"
-            }
-          ]
-        },
-        {
-          "name": "GeneralPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/GeneralPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/GeneralPage/Model": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/DeviceModePage/Controller": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/AuxiliaryPage/Controller": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/BleSettingsPage/Controller": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/AxisSettingPage/Controller": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/GeneralPage/Model/**"
-            }
-          ]
-        },
-        {
-          "name": "IndicatorSettingsPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/IndicatorSettingsPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/IndicatorSettingsPage/Model": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/IndicatorSettingsPage/Model/**"
-            }
-          ]
-        },
-        {
-          "name": "LCGpsFixPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/LCGpsFixPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/LCGpsFixPage/Model": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/LCGpsFixPage/Model/**"
-            }
-          ]
-        },
-        {
-          "name": "LoRaApplicationPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/LoRaApplicationPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/LoRaApplicationPage/Model": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/MessageTypePage/Controller": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/LoRaApplicationPage/Model/**"
-            }
-          ]
-        },
-        {
-          "name": "LoRaPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/LoRaPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/LoRaPage/Model": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/LoRaSettingPage/Controller": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/LoRaApplicationPage/Controller": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/LoRaPage/Model/**"
-            }
-          ]
-        },
-        {
-          "name": "LoRaSettingPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/LoRaSettingPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/LoRaSettingPage/Model": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/LoRaSettingPage/Model/**"
-            }
-          ]
-        },
-        {
-          "name": "ManDownPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/ManDownPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/ManDownPage/Model": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/ManDownPage/Model/**"
-            }
-          ]
-        },
-        {
-          "name": "MessageTypePage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/MessageTypePage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/MessageTypePage/Model": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/MessageTypePage/Model/**"
-            }
-          ]
-        },
-        {
-          "name": "OnOffSettingsPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/OnOffSettingsPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/OnOffSettingsPage/Model": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/OnOffSettingsPage/Model/**"
-            }
-          ]
-        },
-        {
-          "name": "OutdoorFixPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/OutdoorFixPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/OutdoorFixPage/Model": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/OutdoorFixPage/Model/**"
-            }
-          ]
-        },
-        {
-          "name": "PositionPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/PositionPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/PositionPage/Model": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/BleFixPage/Controller": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/LCGpsFixPage/Controller": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/OutdoorFixPage/Controller": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/PositionPage/Model/**"
-            }
-          ]
-        },
-        {
-          "name": "ScanPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/ScanPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/ScanPage/Model": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/ScanPage/View": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/TabBarPage/Controller": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/ScanPage/Model/**"
-            },
-            {
-              "name": "View",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/ScanPage/View/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/ScanPage/Model": [
-
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "SelftestPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/SelftestPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/SelftestPage/View": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/SelftestPage/Model": [
-
-                ]
-              }
-            },
-            {
-              "name": "View",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/SelftestPage/View/**"
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/SelftestPage/Model/**"
-            }
-          ]
-        },
-        {
-          "name": "SynDataPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/SynDataPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/SynDataPage/View": [
-
-                ]
-              }
-            },
-            {
-              "name": "View",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/SynDataPage/View/**"
-            }
-          ]
-        },
-        {
-          "name": "TabBarPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/TabBarPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/LoRaPage/Controller": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/PositionPage/Controller": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/GeneralPage/Controller": [
-
-                ],
-                "MKLoRaWAN-MTE/Functions/DeviceSettingPage/Controller": [
-
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "name": "UpdatePage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/UpdatePage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/UpdatePage/Model": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/UpdatePage/Model/**"
-            }
-          ]
-        },
-        {
-          "name": "VibrationPage",
-          "subspecs": [
-            {
-              "name": "Controller",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/VibrationPage/Controller/**",
-              "dependencies": {
-                "MKLoRaWAN-MTE/Functions/VibrationPage/Model": [
-
-                ]
-              }
-            },
-            {
-              "name": "Model",
-              "source_files": "MKLoRaWAN-MTE/Classes/Functions/VibrationPage/Model/**"
-            }
-          ]
-        }
-      ]
+      }
     }
   ]
 }
