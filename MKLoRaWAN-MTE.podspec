@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'MKLoRaWAN-MTE'
-  s.version          = '0.0.3'
+  s.version          = '0.0.4'
   s.summary          = 'LW008-MT.'
   s.description      = <<-DESC
 TODO: Add long description of the pod here.
@@ -75,6 +75,7 @@ TODO: Add long description of the pod here.
     ss.dependency 'HHTransition'
     ss.dependency 'MLInputDodger'
     ss.dependency 'NordicDFU', '4.16.0'
+    ss.dependency 'MKIotDMApp/LoginManager'
   end
   
 end

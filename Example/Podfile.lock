@@ -670,6 +670,13 @@ PODS:
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
+  - MKIotDMApp/LoginManager (0.1.0):
+    - HHTransition
+    - MKIotDMApp/Network
+    - MLInputDodger
+  - MKIotDMApp/Network (0.1.0):
+    - MKBaseModuleLibrary
+    - MKCustomUIModule
   - MKLoRaDeviceModePageModule (0.0.7):
     - MKBaseModuleLibrary
     - MKCustomUIModule
@@ -811,31 +818,32 @@ PODS:
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MLInputDodger
-  - MKLoRaWAN-MTE (0.0.3):
-    - MKLoRaWAN-MTE/ConnectModule (= 0.0.3)
-    - MKLoRaWAN-MTE/CTMediator (= 0.0.3)
-    - MKLoRaWAN-MTE/DatabaseManager (= 0.0.3)
-    - MKLoRaWAN-MTE/Expand (= 0.0.3)
-    - MKLoRaWAN-MTE/Functions (= 0.0.3)
-    - MKLoRaWAN-MTE/SDK (= 0.0.3)
-    - MKLoRaWAN-MTE/Target (= 0.0.3)
-  - MKLoRaWAN-MTE/ConnectModule (0.0.3):
+  - MKLoRaWAN-MTE (0.0.4):
+    - MKLoRaWAN-MTE/ConnectModule (= 0.0.4)
+    - MKLoRaWAN-MTE/CTMediator (= 0.0.4)
+    - MKLoRaWAN-MTE/DatabaseManager (= 0.0.4)
+    - MKLoRaWAN-MTE/Expand (= 0.0.4)
+    - MKLoRaWAN-MTE/Functions (= 0.0.4)
+    - MKLoRaWAN-MTE/SDK (= 0.0.4)
+    - MKLoRaWAN-MTE/Target (= 0.0.4)
+  - MKLoRaWAN-MTE/ConnectModule (0.0.4):
     - MKBaseModuleLibrary
     - MKLoRaWAN-MTE/SDK
-  - MKLoRaWAN-MTE/CTMediator (0.0.3):
+  - MKLoRaWAN-MTE/CTMediator (0.0.4):
     - CTMediator
     - MKBaseModuleLibrary
-  - MKLoRaWAN-MTE/DatabaseManager (0.0.3):
+  - MKLoRaWAN-MTE/DatabaseManager (0.0.4):
     - FMDB
     - MKBaseModuleLibrary
-  - MKLoRaWAN-MTE/Expand (0.0.3):
+  - MKLoRaWAN-MTE/Expand (0.0.4):
     - MKBaseModuleLibrary
     - MKCustomUIModule
-  - MKLoRaWAN-MTE/Functions (0.0.3):
+  - MKLoRaWAN-MTE/Functions (0.0.4):
     - HHTransition
     - MKBaseModuleLibrary
     - MKCustomUIModule
     - MKFilterPagesModule
+    - MKIotDMApp/LoginManager
     - MKLoRaDeviceModePageModule
     - MKLoRaWAN-MTE/ConnectModule
     - MKLoRaWAN-MTE/CTMediator
@@ -843,22 +851,24 @@ PODS:
     - MKLoRaWAN-MTE/Expand
     - MKLoRaWAN-MTE/SDK
     - MLInputDodger
-    - NordicDFU
-  - MKLoRaWAN-MTE/SDK (0.0.3):
+    - NordicDFU (= 4.16.0)
+  - MKLoRaWAN-MTE/SDK (0.0.4):
     - MKBaseBleModule
-  - MKLoRaWAN-MTE/Target (0.0.3):
+  - MKLoRaWAN-MTE/Target (0.0.4):
     - MKLoRaWAN-MTE/Functions
   - MLInputDodger (1.5.2)
-  - NordicDFU (4.17.0):
-    - ZIPFoundation (= 0.9.20)
+  - NordicDFU (4.16.0):
+    - ZIPFoundation (= 0.9.19)
   - SSZipArchive (2.4.3)
   - Toast (4.1.1)
-  - ZIPFoundation (0.9.20)
+  - ZIPFoundation (0.9.19)
 
 DEPENDENCIES:
   - MKLoRaWAN-MTE (from `../`)
 
 SPEC REPOS:
+  https://github.com/lovexiaoxia/MOKO-Specs.git:
+    - MKIotDMApp
   trunk:
     - CircleProgressBar
     - CTMediator
@@ -894,14 +904,15 @@ SPEC CHECKSUMS:
   MKBaseModuleLibrary: b57331db53cebd9c822ce5881ee84429088dc995
   MKCustomUIModule: 6304b13cf253c678c46bb6e1ec3bd2c3bb0f0a37
   MKFilterPagesModule: ae233db0335512b5bd95aeed8fae1a1469d55347
+  MKIotDMApp: 9b9e0ec6f10ce220384a82b0eaf1607be488c209
   MKLoRaDeviceModePageModule: 91d49de8cb6373fcfc7adf374371ec1e0db3bcf9
-  MKLoRaWAN-MTE: 088b40cf73881f28d1f2f0c8416d137dced86aad
+  MKLoRaWAN-MTE: 20e2ac472b6384ad8a5c718c0eef8746dac2e325
   MLInputDodger: 79a0e420a80d0d3bba122bf2639603cc76609ba8
-  NordicDFU: a9b14cc3f36c85f9056182d9e8f5ec2ada0d2156
+  NordicDFU: 116a4ec458945889f8e0e71759e03b23c39c3482
   SSZipArchive: fe6a26b2a54d5a0890f2567b5cc6de5caa600aef
   Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
-  ZIPFoundation: dfd3d681c4053ff7e2f7350bc4e53b5dba3f5351
+  ZIPFoundation: b8c29ea7ae353b309bc810586181fd073cb3312c
 
-PODFILE CHECKSUM: b10d071946ff3823942fd40229cbaa6cbfd3b2e8
+PODFILE CHECKSUM: 7e9141da7f3c5b89831c9a1af06d7db07f010557
 
 COCOAPODS: 1.16.2
