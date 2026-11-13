@@ -13,6 +13,13 @@
 #import "MKMUInterface.h"
 #import "MKMUInterface+MKMUConfig.h"
 
+#import "MKFilterByMacController.h"
+#import "MKFilterByAdvNameController.h"
+
+#import "MKMUFilterByMacModel.h"
+#import "MKMUFilterByAdvNameModel.h"
+#import "MKMUFilterByRawDataController.h"
+
 @interface MKMUBleFixDataModel ()
 
 @property (nonatomic, strong)dispatch_queue_t readQueue;
@@ -22,6 +29,93 @@
 @end
 
 @implementation MKMUBleFixDataModel
+
+#pragma mark - MKFilterBleFixProtocol
+
+- (NSString *)pageTitle {
+    return @"Bluetooth Fix";
+}
+
+- (NSString *)saveIconName {
+    return @"mu_slotSaveIcon";
+}
+
+/// MTE 硬件不支持 Scanning Type/PHY，固定为 1M PHY (BLE 4.x)
+- (NSInteger)phy {
+    return 0;
+}
+
+- (NSArray<NSString *> *)priorityDataList {
+    return @[@"Time Priority", @"RSSI Priority"];
+}
+
+- (NSArray<NSString *> *)phyDataList {
+    return @[@"1M PHY (BLE 4.x)"];
+}
+
+- (NSArray<NSString *> *)relationshipDataList {
+    return @[@"Null", @"Only MAC", @"Only ADV Name", @"Only Raw Data",
+             @"ADV Name & Raw Data", @"MAC & ADV Name & Raw Data", @"ADV Name | Raw Data"];
+}
+
+- (void)timeoutTextFieldValueChanged:(NSString *)value {
+    self.timeout = value;
+}
+
+- (void)numberOfMACTextFieldValueChanged:(NSString *)value {
+    self.number = value;
+}
+
+- (void)priorityChanged:(NSInteger)dataListIndex {
+    self.priority = dataListIndex;
+}
+
+- (void)phyChanged:(NSInteger)dataListIndex {
+    // MTE 硬件不支持 PHY 切换，忽略
+}
+
+- (void)rssiSliderValueChanged:(NSInteger)value {
+    self.rssi = value;
+}
+
+- (void)relationshipChanged:(NSInteger)dataListIndex {
+    self.relationship = dataListIndex;
+}
+
+- (void)pushFilterByMACControllerWithNav:(UINavigationController *)nav {
+    MKFilterByMacController *vc = [[MKFilterByMacController alloc] init];
+    MKMUFilterByMacModel *model = [[MKMUFilterByMacModel alloc] init];
+    model.pageTitle = @"Filter by MAC";
+    vc.protocol = model;
+    [nav pushViewController:vc animated:YES];
+}
+
+- (void)pushFilterByAdvNameControllerWithNav:(UINavigationController *)nav {
+    MKFilterByAdvNameController *vc = [[MKFilterByAdvNameController alloc] init];
+    MKMUFilterByAdvNameModel *model = [[MKMUFilterByAdvNameModel alloc] init];
+    model.pageTitle = @"Filter by ADV Name";
+    vc.protocol = model;
+    [nav pushViewController:vc animated:YES];
+}
+
+- (void)pushFilterByRawDataControllerWithNav:(UINavigationController *)nav {
+    MKMUFilterByRawDataController *vc = [[MKMUFilterByRawDataController alloc] init];
+    [nav pushViewController:vc animated:YES];
+}
+
+- (BOOL)hasPayloadContentsSection {
+    return NO;
+}
+
+- (NSString *)payloadContentsTitle {
+    return nil;
+}
+
+- (void)pushPayloadContentsControllerWithNav:(UINavigationController *)nav {
+    // never called
+}
+
+#pragma mark - 原有 read / config 流程
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{

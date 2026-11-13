@@ -8,9 +8,12 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKFilterByRawDataProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKMUFilterByRawDataModel : NSObject
+/// 实现 MKFilterByRawDataProtocol 的业务 Model
+@interface MKMUFilterByRawDataModel : NSObject <MKFilterByRawDataProtocol>
 
 @property (nonatomic, assign)BOOL iBeacon;
 

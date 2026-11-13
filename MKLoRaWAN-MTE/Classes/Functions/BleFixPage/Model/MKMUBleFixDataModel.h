@@ -8,14 +8,17 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKFilterBleFixProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKMUBleFixDataModel : NSObject
+/// 实现 MKFilterBleFixProtocol 的业务 Model
+@interface MKMUBleFixDataModel : NSObject <MKFilterBleFixProtocol>
 
 /// 1~10
 @property (nonatomic, copy)NSString *timeout;
 
-/// 1~5
+/// 1~15
 @property (nonatomic, copy)NSString *number;
 
 /// @"0":Time Priority, @"1":Rssi Priority.
