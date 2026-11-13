@@ -11,6 +11,27 @@
 #import "MKMacroDefines.h"
 
 #import "MKMUInterface.h"
+#import "MKMUInterface+MKMUConfig.h"
+
+#import "MKFilterByBeaconController.h"
+#import "MKFilterByUIDController.h"
+#import "MKFilterByURLController.h"
+#import "MKFilterByTLMController.h"
+#import "MKFilterByBXPButtonController.h"
+#import "MKFilterByBXPTagController.h"
+#import "MKFilterByPirController.h"
+#import "MKFilterByTofController.h"
+#import "MKFilterByOtherController.h"
+
+#import "MKMUFilterByBeaconModel.h"
+#import "MKMUFilterByUIDModel.h"
+#import "MKMUFilterByURLModel.h"
+#import "MKMUFilterByTLMModel.h"
+#import "MKMUFilterByBXPButtonModel.h"
+#import "MKMUFilterByBXPTagModel.h"
+#import "MKMUFilterByPirModel.h"
+#import "MKMUFilterByTofModel.h"
+#import "MKMUFilterByOtherModel.h"
 
 @interface MKMUFilterByRawDataModel ()
 
@@ -21,6 +42,144 @@
 @end
 
 @implementation MKMUFilterByRawDataModel
+
+#pragma mark - MKFilterByRawDataProtocol
+
+- (NSString *)pageTitle {
+    return @"Filter by Raw Data";
+}
+
+- (NSArray<NSNumber *> *)supportedRawDataTypesForSection2 {
+    return @[@(mk_filterByRawDataType_BXPButton),
+             @(mk_filterByRawDataType_BXPTag),
+             @(mk_filterByRawDataType_PIR),
+             @(mk_filterByRawDataType_TOF),
+             @(mk_filterByRawDataType_Other)];
+}
+
+- (void)pushFilterControllerForRawType:(mk_filterByRawDataType)rawType
+                          navController:(UINavigationController *)nav {
+    switch (rawType) {
+        case mk_filterByRawDataType_iBeacon: {
+            MKFilterByBeaconController *vc = [[MKFilterByBeaconController alloc] init];
+            MKMUFilterByBeaconModel *model = [[MKMUFilterByBeaconModel alloc] init];
+            model.pageType = mk_filterByBeaconPageType_beacon;
+            model.pageTitle = @"iBeacon Filter";
+            vc.protocol = model;
+            [nav pushViewController:vc animated:YES];
+            break;
+        }
+        case mk_filterByRawDataType_EddystoneUID: {
+            MKFilterByUIDController *vc = [[MKFilterByUIDController alloc] init];
+            MKMUFilterByUIDModel *model = [[MKMUFilterByUIDModel alloc] init];
+            model.pageTitle = @"Eddystone-UID Filter";
+            vc.protocol = model;
+            [nav pushViewController:vc animated:YES];
+            break;
+        }
+        case mk_filterByRawDataType_EddystoneURL: {
+            MKFilterByURLController *vc = [[MKFilterByURLController alloc] init];
+            MKMUFilterByURLModel *model = [[MKMUFilterByURLModel alloc] init];
+            model.pageTitle = @"Eddystone-URL Filter";
+            vc.protocol = model;
+            [nav pushViewController:vc animated:YES];
+            break;
+        }
+        case mk_filterByRawDataType_EddystoneTLM: {
+            MKFilterByTLMController *vc = [[MKFilterByTLMController alloc] init];
+            MKMUFilterByTLMModel *model = [[MKMUFilterByTLMModel alloc] init];
+            model.pageTitle = @"Eddystone-TLM Filter";
+            vc.protocol = model;
+            [nav pushViewController:vc animated:YES];
+            break;
+        }
+        case mk_filterByRawDataType_BXPBeacon: {
+            MKFilterByBeaconController *vc = [[MKFilterByBeaconController alloc] init];
+            MKMUFilterByBeaconModel *model = [[MKMUFilterByBeaconModel alloc] init];
+            model.pageType = mk_filterByBeaconPageType_bxpBeacon;
+            model.pageTitle = @"BXP-iBeacon Filter";
+            vc.protocol = model;
+            [nav pushViewController:vc animated:YES];
+            break;
+        }
+        case mk_filterByRawDataType_BXPButton: {
+            MKFilterByBXPButtonController *vc = [[MKFilterByBXPButtonController alloc] init];
+            MKMUFilterByBXPButtonModel *model = [[MKMUFilterByBXPButtonModel alloc] init];
+            model.pageTitle = @"BXP-Button Filter";
+            vc.protocol = model;
+            [nav pushViewController:vc animated:YES];
+            break;
+        }
+        case mk_filterByRawDataType_BXPTag: {
+            MKFilterByBXPTagController *vc = [[MKFilterByBXPTagController alloc] init];
+            MKMUFilterByBXPTagModel *model = [[MKMUFilterByBXPTagModel alloc] init];
+            model.pageTitle = @"BXP-T&S";
+            vc.protocol = model;
+            [nav pushViewController:vc animated:YES];
+            break;
+        }
+        case mk_filterByRawDataType_PIR: {
+            MKFilterByPirController *vc = [[MKFilterByPirController alloc] init];
+            MKMUFilterByPirModel *model = [[MKMUFilterByPirModel alloc] init];
+            model.pageTitle = @"MK-PIR Filter";
+            vc.protocol = model;
+            [nav pushViewController:vc animated:YES];
+            break;
+        }
+        case mk_filterByRawDataType_TOF: {
+            MKFilterByTofController *vc = [[MKFilterByTofController alloc] init];
+            MKMUFilterByTofModel *model = [[MKMUFilterByTofModel alloc] init];
+            model.pageTitle = @"MK-TOF Filter";
+            vc.protocol = model;
+            [nav pushViewController:vc animated:YES];
+            break;
+        }
+        case mk_filterByRawDataType_Other: {
+            MKFilterByOtherController *vc = [[MKFilterByOtherController alloc] init];
+            MKMUFilterByOtherModel *model = [[MKMUFilterByOtherModel alloc] init];
+            model.pageTitle = @"Other Type Filter";
+            vc.protocol = model;
+            [nav pushViewController:vc animated:YES];
+            break;
+        }
+        default: break;
+    }
+}
+
+- (void)configBXPDeviceInfoStatus:(BOOL)isOn
+                         sucBlock:(void (^)(void))sucBlock
+                      failedBlock:(void (^)(NSError *error))failedBlock {
+    [MKMUInterface mu_configFilterByBXPDeviceInfoStatus:isOn sucBlock:^{
+        self.bxpDeviceInfo = isOn;
+        if (sucBlock) sucBlock();
+    } failedBlock:^(NSError * _Nonnull error) {
+        if (failedBlock) failedBlock(error);
+    }];
+}
+
+- (void)configBXPAccStatus:(BOOL)isOn
+                  sucBlock:(void (^)(void))sucBlock
+               failedBlock:(void (^)(NSError *error))failedBlock {
+    [MKMUInterface mu_configBXPAccFilterStatus:isOn sucBlock:^{
+        self.bxpAcc = isOn;
+        if (sucBlock) sucBlock();
+    } failedBlock:^(NSError * _Nonnull error) {
+        if (failedBlock) failedBlock(error);
+    }];
+}
+
+- (void)configBXPTHStatus:(BOOL)isOn
+                 sucBlock:(void (^)(void))sucBlock
+              failedBlock:(void (^)(NSError *error))failedBlock {
+    [MKMUInterface mu_configBXPTHFilterStatus:isOn sucBlock:^{
+        self.bxpTH = isOn;
+        if (sucBlock) sucBlock();
+    } failedBlock:^(NSError * _Nonnull error) {
+        if (failedBlock) failedBlock(error);
+    }];
+}
+
+#pragma mark - 原有 read 流程
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{

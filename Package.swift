@@ -62,7 +62,6 @@ let package = Package(
                 .headerSearchPath("Classes/Functions/BatteryConsumptionPage/View"),
                 .headerSearchPath("Classes/Functions/BleFixPage/Controller"),
                 .headerSearchPath("Classes/Functions/BleFixPage/Model"),
-                .headerSearchPath("Classes/Functions/BleFixPage/View"),
                 .headerSearchPath("Classes/Functions/BleSettingsPage/Controller"),
                 .headerSearchPath("Classes/Functions/BleSettingsPage/Model"),
                 .headerSearchPath("Classes/Functions/BleSettingsPage/View"),
