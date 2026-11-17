@@ -10,7 +10,9 @@
 
 #import "MKMUScanController.h"
 
-#import "MKMUAboutController.h"
+#import "MKLoRaAboutController.h"
+
+#import "MKMUAboutModel.h"
 
 @implementation Target_LoRaWANMU_Module
 
@@ -23,7 +25,9 @@
 
 /// 关于页面
 - (UIViewController *)Action_LoRaWANMU_Module_AboutController:(NSDictionary *)params {
-    return [[MKMUAboutController alloc] init];
+    MKLoRaAboutController *vc = [[MKLoRaAboutController alloc] init];
+    vc.protocol = [[MKMUAboutModel alloc] init];
+    return vc;
 }
 
 @end

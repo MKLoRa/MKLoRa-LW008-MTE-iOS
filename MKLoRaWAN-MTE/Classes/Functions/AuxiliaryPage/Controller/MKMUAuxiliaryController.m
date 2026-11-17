@@ -21,7 +21,9 @@
 
 #import "MKMUDownlinkController.h"
 #import "MKMUVibrationController.h"
-#import "MKMUManDownController.h"
+#import "MKLoRaManDownController.h"
+
+#import "MKMUManDownDataModel.h"
 
 @interface MKMUAuxiliaryController ()<UITableViewDelegate,
 UITableViewDataSource>
@@ -64,7 +66,8 @@ UITableViewDataSource>
     }
     if (indexPath.section == 0 && indexPath.row == 2) {
         //ManDown Detection
-        MKMUManDownController *vc = [[MKMUManDownController alloc] init];
+        MKLoRaManDownController *vc = [[MKLoRaManDownController alloc] init];
+        vc.protocol = [[MKMUManDownDataModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

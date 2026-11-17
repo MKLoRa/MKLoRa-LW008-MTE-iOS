@@ -8,6 +8,8 @@
 
 #import "MKMUAboutModel.h"
 
+#import "MKMacroDefines.h"
+
 @implementation MKMUAboutModel
 
 - (instancetype)init {
@@ -16,6 +18,14 @@
         self.firmwareLabel = @"FW Version:V1.0";
     }
     return self;
+}
+
+- (UIImage *)aboutIcon {
+    return LOADICON(@"MKLoRaWAN-MTE", @"MKMUAboutModel", @"mu_aboutIcon.png");
+}
+
+- (UIImage *)bottomIcon {
+    return LOADICON(@"MKLoRaWAN-MTE", @"MKMUAboutModel", @"mu_aboutBottomIcon.png");
 }
 
 @end

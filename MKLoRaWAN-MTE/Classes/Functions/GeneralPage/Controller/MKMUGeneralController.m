@@ -26,8 +26,11 @@
 
 #import "MKMUDeviceModeController.h"
 #import "MKMUAuxiliaryController.h"
-#import "MKMUAxisSettingController.h"
-#import "MKMUBleSettingsController.h"
+#import "MKLoRaAxisSettingController.h"
+#import "MKLoRaBleSettingsController.h"
+
+#import "MKMUAxisSettingDataModel.h"
+#import "MKMUBleSettingsModel.h"
 
 @interface MKMUGeneralController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -110,13 +113,17 @@ MKTextFieldCellDelegate>
     }
     if (indexPath.section == 2 && indexPath.row == 0) {
         //Bluetooth Settings
-        MKMUBleSettingsController *vc = [[MKMUBleSettingsController alloc] init];
+        MKLoRaBleSettingsController *vc = [[MKLoRaBleSettingsController alloc] init];
+        MKMUBleSettingsModel *model = [[MKMUBleSettingsModel alloc] init];
+        model.settingsController = vc;
+        vc.protocol = model;
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
     if (indexPath.section == 3 && indexPath.row == 0) {
         //3-Axis Settings
-        MKMUAxisSettingController *vc = [[MKMUAxisSettingController alloc] init];
+        MKLoRaAxisSettingController *vc = [[MKLoRaAxisSettingController alloc] init];
+        vc.protocol = [[MKMUAxisSettingDataModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
