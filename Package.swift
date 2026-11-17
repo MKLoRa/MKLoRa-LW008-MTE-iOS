@@ -52,7 +52,6 @@ let package = Package(
                 .headerSearchPath("Classes/Target"),
                 .headerSearchPath("Classes/DatabaseManager/LogDatabase"),
                 .headerSearchPath("Classes/DatabaseManager/SyncDatabase"),
-                .headerSearchPath("Classes/Expand/TextButtonCell"),
                 .headerSearchPath("Classes/Functions/AuxiliaryPage/Controller"),
                 .headerSearchPath("Classes/Functions/AuxiliaryPage/Model"),
                 .headerSearchPath("Classes/Functions/BatteryConsumptionPage/Controller"),
