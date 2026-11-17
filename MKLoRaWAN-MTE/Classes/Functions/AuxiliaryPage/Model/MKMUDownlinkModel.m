@@ -1,23 +1,9 @@
-//
-//  MKMUDownlinkController.m
-//  MKLoRaWAN-MTE_Example
-//
-//  Created by aa on 2021/5/25.
-//  Copyright © 2021 aadyx2007@163.com. All rights reserved.
-//
-
-#import "MKMUDownlinkController.h"
+#import "MKMUDownlinkModel.h"
 
 #import "MKMUInterface.h"
 #import "MKMUInterface+MKMUConfig.h"
 
-@interface MKMUDownlinkPageAdapter : NSObject <MKLoRaDownlinkPageProtocol>
-
-@property (nonatomic, assign) NSInteger positioningStrategy;
-
-@end
-
-@implementation MKMUDownlinkPageAdapter
+@implementation MKMUDownlinkModel
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     [MKMUInterface mu_readDownlinkPositioningStrategyWithSucBlock:^(id  _Nonnull returnData) {
@@ -34,17 +20,6 @@
             sucBlock();
         }
     } failedBlock:failedBlock];
-}
-
-@end
-
-@implementation MKMUDownlinkController
-
-- (instancetype)init {
-    if (self = [super init]) {
-        self.protocol = [[MKMUDownlinkPageAdapter alloc] init];
-    }
-    return self;
 }
 
 @end
