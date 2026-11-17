@@ -11,7 +11,7 @@
 #import "MKMUInterface.h"
 #import "MKMUInterface+MKMUConfig.h"
 
-@interface MKMUDownlinkPageAdapter : NSObject <MKDownlinkPageProtocol>
+@interface MKMUDownlinkPageAdapter : NSObject <MKLoRaDownlinkPageProtocol>
 
 @property (nonatomic, assign) NSInteger positioningStrategy;
 

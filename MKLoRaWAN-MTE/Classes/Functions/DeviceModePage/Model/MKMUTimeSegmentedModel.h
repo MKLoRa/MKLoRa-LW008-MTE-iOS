@@ -8,17 +8,17 @@
 
 #import <Foundation/Foundation.h>
 
-#import "MKTimeSegmentedPageProtocol.h"
+#import "MKLoRaTimeSegmentedPageProtocol.h"
 
 #import "MKMUSDKNormalDefines.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKMUTimeSegmentedTimePeriodModel : MKTimeSegmentedTimePeriodModel<mk_mu_timeSegmentedModeTimePeriodSettingProtocol>
-- (void)updateWithModel:(MKTimeSegmentedTimePeriodModel *)model;
+@interface MKMUTimeSegmentedTimePeriodModel : MKLoRaTimeSegmentedTimePeriodModel<mk_mu_timeSegmentedModeTimePeriodSettingProtocol>
+- (void)updateWithModel:(MKLoRaTimeSegmentedTimePeriodModel *)model;
 @end
 
-@interface MKMUTimeSegmentedModel : NSObject<MKTimeSegmentedPageProtocol>
+@interface MKMUTimeSegmentedModel : NSObject<MKLoRaTimeSegmentedPageProtocol>
 
 /// 最大可以添加的时间点个数，默认3
 @property (nonatomic, assign)NSInteger maxPointList;
@@ -36,7 +36,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
-- (void)configData:(NSArray <MKTimeSegmentedTimePeriodModel *>*)pointList
+- (void)configData:(NSArray <MKLoRaTimeSegmentedTimePeriodModel *>*)pointList
           sucBlock:(void (^)(void))sucBlock
        failedBlock:(void (^)(NSError *error))failedBlock;
 

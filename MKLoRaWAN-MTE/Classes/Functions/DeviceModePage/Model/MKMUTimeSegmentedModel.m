@@ -14,7 +14,7 @@
 #import "MKMUInterface+MKMUConfig.h"
 
 @implementation MKMUTimeSegmentedTimePeriodModel
-- (void)updateWithModel:(MKTimeSegmentedTimePeriodModel *)model {
+- (void)updateWithModel:(MKLoRaTimeSegmentedTimePeriodModel *)model {
     self.startHour = model.startHour;
     self.startMinuteGear = model.startMinuteGear;
     self.endHour = model.endHour;
@@ -58,7 +58,7 @@
     });
 }
 
-- (void)configData:(NSArray <MKTimeSegmentedTimePeriodModel *>*)pointList
+- (void)configData:(NSArray <MKLoRaTimeSegmentedTimePeriodModel *>*)pointList
           sucBlock:(void (^)(void))sucBlock
        failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
@@ -129,10 +129,10 @@
     return success;
 }
 
-- (BOOL)configReportingTimePoint:(NSArray <MKTimeSegmentedTimePeriodModel *>*)pointList {
+- (BOOL)configReportingTimePoint:(NSArray <MKLoRaTimeSegmentedTimePeriodModel *>*)pointList {
     __block BOOL success = NO;
     NSMutableArray *tempList = [NSMutableArray array];
-    for (MKTimeSegmentedTimePeriodModel *model in pointList) {
+    for (MKLoRaTimeSegmentedTimePeriodModel *model in pointList) {
         MKMUTimeSegmentedTimePeriodModel *tempModel = [[MKMUTimeSegmentedTimePeriodModel alloc] init];
         [tempModel updateWithModel:model];
         [tempList addObject:tempModel];

@@ -8,17 +8,17 @@
 
 #import <Foundation/Foundation.h>
 
-#import "MKTimingModePageProtocol.h"
+#import "MKLoRaTimingModePageProtocol.h"
 
 #import "MKMUSDKNormalDefines.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKMUTimingModeTimePointModel : MKTimingModeTimePointModel<mk_mu_timingModeReportingTimePointProtocol>
-- (void)updateWithModel:(MKTimingModeTimePointModel *)model;
+@interface MKMUTimingModeTimePointModel : MKLoRaTimingModeTimePointModel<mk_mu_timingModeReportingTimePointProtocol>
+- (void)updateWithModel:(MKLoRaTimingModeTimePointModel *)model;
 @end
 
-@interface MKMUTimingModeModel : NSObject<MKTimingModePageProtocol>
+@interface MKMUTimingModeModel : NSObject<MKLoRaTimingModePageProtocol>
 
 /// 最大可以添加的时间点个数，默认10
 @property (nonatomic, assign)NSInteger maxPointList;
@@ -35,7 +35,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
-- (void)configData:(NSArray <MKTimingModeTimePointModel *>*)pointList
+- (void)configData:(NSArray <MKLoRaTimingModeTimePointModel *>*)pointList
           sucBlock:(void (^)(void))sucBlock
        failedBlock:(void (^)(NSError *error))failedBlock;
 
