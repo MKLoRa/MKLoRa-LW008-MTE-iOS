@@ -10,6 +10,14 @@
 
 #import "MKMacroDefines.h"
 
+#import "MKAlertView.h"
+#import "MKHudManager.h"
+#import "MKPickerView.h"
+#import "MKTextFieldCell.h"
+#import "UIView+MKAdd.h"
+
+#import "MKMUConnectModel.h"
+
 #import "MKMUInterface.h"
 #import "MKMUInterface+MKMUConfig.h"
 
@@ -18,6 +26,10 @@
 @property (nonatomic, strong)dispatch_queue_t readQueue;
 
 @property (nonatomic, strong)dispatch_semaphore_t semaphore;
+
+@property (nonatomic, copy)NSString *passwordAsciiStr;
+
+@property (nonatomic, copy)NSString *confirmAsciiStr;
 
 @end
 
@@ -244,6 +256,103 @@
     }];
     dispatch_semaphore_wait(self.semaphore, DISPATCH_TIME_FOREVER);
     return success;
+}
+
+#pragma mark - MKLoRaBleSettingsPageProtocol
+- (BOOL)hasLoginPassword {
+    return [MKMUConnectModel shared].hasPassword;
+}
+
+- (void)bleSettingsPageDidSelectChangePassword {
+    [self configPassword];
+}
+
+- (void)bleSettingsPageDidSelectTxPowerWithCompletion:(void (^)(void))completion {
+    NSArray *list = [self txPowerValues];
+    NSInteger row = self.txPower;
+    if (row < 0) row = 0;
+    if (row >= (NSInteger)list.count) row = (NSInteger)list.count - 1;
+    MKPickerView *pickView = [[MKPickerView alloc] init];
+    [pickView showPickViewWithDataList:list selectedRow:row block:^(NSInteger currentRow) {
+        self.txPower = currentRow;
+        if (completion) {
+            completion();
+        }
+    }];
+}
+
+- (NSString *)bleSettingsPage_txPowerDisplayString {
+    NSArray *txPowerValues = [self txPowerValues];
+    if (self.txPower >= 0 && self.txPower < txPowerValues.count) {
+        return txPowerValues[self.txPower];
+    }
+    return @"0dBm";
+}
+
+#pragma mark - Private method
+
+- (NSArray<NSString *> *)txPowerValues {
+    return @[@"-40dBm", @"-20dBm", @"-16dBm", @"-12dBm", @"-8dBm", @"-4dBm", @"0dBm", @"3dBm", @"4dBm"];
+}
+
+#pragma mark - 设置密码
+- (void)configPassword {
+    @weakify(self);
+    MKAlertViewAction *cancelAction = [[MKAlertViewAction alloc] initWithTitle:@"Cancel" handler:^{
+    }];
+    
+    MKAlertViewAction *confirmAction = [[MKAlertViewAction alloc] initWithTitle:@"OK" handler:^{
+        @strongify(self);
+        [self setPasswordToDevice];
+    }];
+    MKAlertViewTextField *passwordField = [[MKAlertViewTextField alloc] initWithTextValue:@""
+                                                                              placeholder:@"Enter new password"
+                                                                            textFieldType:mk_normal
+                                                                                maxLength:8
+                                                                                  handler:^(NSString * _Nonnull text) {
+        @strongify(self);
+        self.passwordAsciiStr = text;
+    }];
+    
+    MKAlertViewTextField *confirmField = [[MKAlertViewTextField alloc] initWithTextValue:@""
+                                                                             placeholder:@"Enter new password again"
+                                                                           textFieldType:mk_normal
+                                                                               maxLength:8
+                                                                                 handler:^(NSString * _Nonnull text) {
+        @strongify(self);
+        self.confirmAsciiStr = text;
+    }];
+    
+    NSString *msg = @"Note:The password should be 8 characters.";
+    MKAlertView *alertView = [[MKAlertView alloc] init];
+    [alertView addAction:cancelAction];
+    [alertView addAction:confirmAction];
+    [alertView addTextField:passwordField];
+    [alertView addTextField:confirmField];
+    [alertView showAlertWithTitle:@"Change Password" message:msg notificationName:@"mk_mu_needDismissAlert"];
+}
+
+- (void)setPasswordToDevice {
+    NSString *password = self.passwordAsciiStr;
+    NSString *confirmpassword = self.confirmAsciiStr;
+    if (!ValidStr(password) || !ValidStr(confirmpassword) || password.length != 8 || confirmpassword.length != 8) {
+        [self.settingsController.view showCentralToast:@"The password should be 8 characters.Please try again."];
+        return;
+    }
+    if (![password isEqualToString:confirmpassword]) {
+        [self.settingsController.view showCentralToast:@"Password do not match! Please try again."];
+        return;
+    }
+    [[MKHudManager share] showHUDWithTitle:@"Setting..."
+                                     inView:self.settingsController.view
+                              isPenetration:NO];
+    [MKMUInterface mu_configPassword:password sucBlock:^{
+        [[MKHudManager share] hide];
+        [self.settingsController.view showCentralToast:@"Success"];
+    } failedBlock:^(NSError * _Nonnull error) {
+        [[MKHudManager share] hide];
+        [self.settingsController.view showCentralToast:error.userInfo[@"errorInfo"]];
+    }];
 }
 
 #pragma mark - private method
