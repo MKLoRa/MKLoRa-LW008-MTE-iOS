@@ -8,9 +8,13 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKLoRaBleSettingsPageProtocol.h"
+
+@class UIViewController;
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKMUBleSettingsModel : NSObject
+@interface MKMUBleSettingsModel : NSObject <MKLoRaBleSettingsPageProtocol>
 
 @property (nonatomic, copy)NSString *advName;
 
@@ -35,6 +39,9 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, copy)NSString *timeout;
 
 @property (nonatomic, assign)BOOL needPassword;
+
+/// Change Password 弹窗所需的控制器（weak 持有）
+@property (nonatomic, weak)UIViewController *settingsController;
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
