@@ -8,11 +8,11 @@
 
 #import <Foundation/Foundation.h>
 
-#import "MKStandbyModePageProtocol.h"
+#import "MKLoRaStandbyModePageProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKMUStandbyModeModel : NSObject<MKStandbyModePageProtocol>
+@interface MKMUStandbyModeModel : NSObject<MKLoRaStandbyModePageProtocol>
 
 /*
  0:BLE

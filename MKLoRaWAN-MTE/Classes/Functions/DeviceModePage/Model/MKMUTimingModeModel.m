@@ -14,7 +14,7 @@
 #import "MKMUInterface+MKMUConfig.h"
 
 @implementation MKMUTimingModeTimePointModel
-- (void)updateWithModel:(MKTimingModeTimePointModel *)model {
+- (void)updateWithModel:(MKLoRaTimingModeTimePointModel *)model {
     self.hour = model.hour;
     self.minuteGear = model.minuteGear;
 }
@@ -55,7 +55,7 @@
     });
 }
 
-- (void)configData:(NSArray <MKTimingModeTimePointModel *>*)pointList
+- (void)configData:(NSArray <MKLoRaTimingModeTimePointModel *>*)pointList
           sucBlock:(void (^)(void))sucBlock
        failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
@@ -123,10 +123,10 @@
     return success;
 }
 
-- (BOOL)configReportingTimePoint:(NSArray <MKTimingModeTimePointModel *>*)pointList {
+- (BOOL)configReportingTimePoint:(NSArray <MKLoRaTimingModeTimePointModel *>*)pointList {
     __block BOOL success = NO;
     NSMutableArray *tempList = [NSMutableArray array];
-    for (MKTimingModeTimePointModel *model in pointList) {
+    for (MKLoRaTimingModeTimePointModel *model in pointList) {
         MKMUTimingModeTimePointModel *tempModel = [[MKMUTimingModeTimePointModel alloc] init];
         [tempModel updateWithModel:model];
         [tempList addObject:tempModel];
