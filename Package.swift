@@ -17,7 +17,6 @@ let package = Package(
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKCustomUIModule.git", from: "2.1.17"),
         .package(url: "https://github.com/MOKO-iOS-Base-Library/MKFilterPagesModule.git", from: "0.0.19"),
         .package(url: "https://github.com/MOKO-iOS-Base-Library/LoRaCommonModule.git", from: "0.1.0"),
-        .package(url: "https://github.com/nordicsemi/IOS-DFU-Library.git", from: "4.17.0"),
         .package(url: "git@120.27.8.241:MokoTest/MKIoTDM_iOS.git", from: "0.1.9"),
     ],
     targets: [
@@ -38,7 +37,6 @@ let package = Package(
                 .product(name: "FMDB", package: "fmdb"),
                 "MKFilterPagesModule",
                 .product(name: "MKLoRaCommonModule", package: "LoRaCommonModule"),
-                .product(name: "NordicDFU", package: "ios-dfu-library"),
                 .product(name: "MKIotDMApp", package: "mkiotdm_ios"),
             ],
             path: "MKLoRaWAN-MTE",
@@ -56,7 +54,6 @@ let package = Package(
                 .headerSearchPath("Classes/Functions/BatteryConsumptionPage/Model"),
                 .headerSearchPath("Classes/Functions/BatteryConsumptionPage/View"),
                 .headerSearchPath("Classes/Functions/BleFixPage/Model"),
-                .headerSearchPath("Classes/Functions/BleFixPage/Protocol"),
                 .headerSearchPath("Classes/Functions/DeviceInfoPage/Controller"),
                 .headerSearchPath("Classes/Functions/DeviceInfoPage/Model"),
                 .headerSearchPath("Classes/Functions/DeviceModePage/Controller"),
@@ -94,8 +91,6 @@ let package = Package(
                 .headerSearchPath("Classes/Functions/SynDataPage/Controller"),
                 .headerSearchPath("Classes/Functions/SynDataPage/View"),
                 .headerSearchPath("Classes/Functions/TabBarPage/Controller"),
-                .headerSearchPath("Classes/Functions/UpdatePage/Controller"),
-                .headerSearchPath("Classes/Functions/UpdatePage/Model"),
             ],
             linkerSettings: [
                 .linkedFramework("UIKit"),
