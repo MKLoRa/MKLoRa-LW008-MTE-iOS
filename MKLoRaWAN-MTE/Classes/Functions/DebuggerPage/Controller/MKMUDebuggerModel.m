@@ -68,4 +68,22 @@
     return ([MKMUCentralManager shared].connectStatus == mk_mu_centralConnectStatusConnected);
 }
 
+
+#pragma mark - MKLoRaDebuggerPageProtocol optional
+- (NSString *)debuggerModeStartNotificationName {
+    return @"mk_mu_startDebuggerMode";
+}
+
+- (NSString *)debuggerModeStopNotificationName {
+    return @"mk_mu_stopDebuggerMode";
+}
+
+- (NSString *)popToRootViewControllerNotificationName {
+    return @"mk_mu_popToRootViewControllerNotification";
+}
+
+- (NSString *)peripheralConnectStateChangedNotificationName {
+    return mk_mu_peripheralConnectStateChangedNotification;
+}
+
 @end
