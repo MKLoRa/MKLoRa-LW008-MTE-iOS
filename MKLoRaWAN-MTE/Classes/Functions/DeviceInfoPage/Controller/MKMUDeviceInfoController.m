@@ -10,7 +10,8 @@
 
 #import "MKMUDeviceInfoModel.h"
 
-#import "MKMUUpdateController.h"
+#import "MKLoRaUpdateController.h"
+#import "MKMUUpdateModel.h"
 #import "MKMUSelftestController.h"
 #import "MKLoRaDebuggerController.h"
 #import "MKMUDebuggerModel.h"
@@ -37,7 +38,9 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 1 && indexPath.row == 0) {
         //DFU
-        MKMUUpdateController *vc = [[MKMUUpdateController alloc] init];
+        MKLoRaUpdateController *vc = [[MKLoRaUpdateController alloc] init];
+        MKMUUpdateModel *updateModel = [[MKMUUpdateModel alloc] init];
+        vc.protocol = updateModel;
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
