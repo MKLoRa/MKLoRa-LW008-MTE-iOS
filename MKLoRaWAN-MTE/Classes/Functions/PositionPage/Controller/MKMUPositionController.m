@@ -23,7 +23,8 @@
 
 #import "MKMUPositionPageModel.h"
 
-#import "MKMUBleFixController.h"
+#import "MKFilterBleFixController.h"
+#import "MKMUBleFixDataModel.h"
 #import "MKMULCGpsFixController.h"
 #import "MKMUOutdoorFixController.h"
 
@@ -97,7 +98,8 @@ mk_textSwitchCellDelegate>
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0 && indexPath.row == 0) {
         //Bluetooth Fix
-        MKMUBleFixController *vc = [[MKMUBleFixController alloc] init];
+        MKMUBleFixDataModel *model = [[MKMUBleFixDataModel alloc] init];
+        MKFilterBleFixController *vc = [[MKFilterBleFixController alloc] initWithProtocol:model];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
