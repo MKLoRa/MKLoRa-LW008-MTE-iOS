@@ -8,9 +8,24 @@
 
 #import <Foundation/Foundation.h>
 
+#import "MKLoRaFullSettingPageProtocol.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
-@interface MKMULoRaSettingModel : NSObject
+@interface MKMULoRaSettingConfigModel : NSObject
+
+@property (nonatomic, assign)BOOL supportClassType;
+@property (nonatomic, assign)BOOL supportMessageType;
+@property (nonatomic, assign)BOOL supportServerPlatform;
+@property (nonatomic, assign)BOOL supportMaxRetransmissionTimes;
+@property (nonatomic, assign)BOOL supportADRACK;
+@property (nonatomic, assign)BOOL supportTransmissions;
+
+@end
+
+@interface MKMULoRaSettingModel : NSObject <MKLoRaFullSettingPageProtocol>
+
+@property (nonatomic, strong, readonly)MKMULoRaSettingConfigModel *configModel;
 
 //1:ABP,2:OTAA
 @property (nonatomic, assign)NSInteger modem;
@@ -32,6 +47,12 @@ NS_ASSUME_NONNULL_BEGIN
 
 //OTAA模式/ABP模式
 @property (nonatomic, copy)NSString *appSKey;
+
+/// 0:非确认帧，1:确认帧，当前设备不显示该配置
+@property (nonatomic, assign)NSInteger messageType;
+
+/// 0:classA，1:classC，当前设备不显示该配置
+@property (nonatomic, assign)NSInteger classType;
 
 /**
  0:AS923
@@ -78,6 +99,12 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign)NSInteger DRL;
 
 @property (nonatomic, assign)NSInteger DRH;
+
+/// 1/2，当前设备固定使用1
+@property (nonatomic, assign)NSInteger transmissions;
+
+/// 0~3，当前设备不显示该配置
+@property (nonatomic, assign)NSInteger retransmission;
 
 /// 1~255
 @property (nonatomic, copy)NSString *ackLimit;
