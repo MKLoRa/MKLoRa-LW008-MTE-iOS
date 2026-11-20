@@ -36,9 +36,6 @@
     return @"Bluetooth Fix";
 }
 
-- (NSString *)saveIconName {
-    return @"mu_slotSaveIcon";
-}
 
 /// MTE 硬件不支持 Scanning Type/PHY，固定为 1M PHY (BLE 4.x)
 - (NSInteger)phy {
