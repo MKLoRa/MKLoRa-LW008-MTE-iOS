@@ -400,7 +400,21 @@
     [MKMUInterface mu_readLorawanRegionWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
         NSInteger region = [returnData[@"result"][@"region"] integerValue];
-        self.region = [self exchangeRegion:region];
+        if (self.platform == 1) {
+            //MOKO IoT DM：设备返回通用 region，需要换算成 DM 列表下标
+            if (region == 5) {
+                region = 1;
+            }else if (region == 8) {
+                region = 2;
+            }else if (region == 1) {
+                region = 4;
+            }else if (region != 0) {
+                region = 0;
+            }
+        }else {
+            region = [self exchangeRegion:region];
+        }
+        self.region = region;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);
@@ -410,7 +424,7 @@
 }
 
 - (NSInteger)regionListIndex {
-    return (self.platform == 0 ? self.region : self.currentRegion);
+    return self.region;
 }
 
 - (BOOL)configRegion {
