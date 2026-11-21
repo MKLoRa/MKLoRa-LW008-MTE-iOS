@@ -12,7 +12,6 @@
 
 #import "MKAlertView.h"
 #import "MKHudManager.h"
-#import "MKPickerView.h"
 #import "MKTextFieldCell.h"
 #import "UIView+MKAdd.h"
 
@@ -267,26 +266,8 @@
     [self configPassword];
 }
 
-- (void)bleSettingsPageDidSelectTxPowerWithCompletion:(void (^)(void))completion {
-    NSArray *list = [self txPowerValues];
-    NSInteger row = self.txPower;
-    if (row < 0) row = 0;
-    if (row >= (NSInteger)list.count) row = (NSInteger)list.count - 1;
-    MKPickerView *pickView = [[MKPickerView alloc] init];
-    [pickView showPickViewWithDataList:list selectedRow:row block:^(NSInteger currentRow) {
-        self.txPower = currentRow;
-        if (completion) {
-            completion();
-        }
-    }];
-}
-
-- (NSString *)bleSettingsPage_txPowerDisplayString {
-    NSArray *txPowerValues = [self txPowerValues];
-    if (self.txPower >= 0 && self.txPower < txPowerValues.count) {
-        return txPowerValues[self.txPower];
-    }
-    return @"0dBm";
+- (NSArray <NSString *>*)bleSettingsPageTxPowerValues {
+    return [self txPowerValues];
 }
 
 #pragma mark - Private method

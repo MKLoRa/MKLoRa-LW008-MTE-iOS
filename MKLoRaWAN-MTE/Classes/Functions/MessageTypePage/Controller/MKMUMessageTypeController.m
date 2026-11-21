@@ -467,7 +467,7 @@ MKTextButtonCellDelegate>
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"Message Type Settings";
-    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-MTE", @"MKMUMessageTypeController", @"mu_slotSaveIcon.png") forState:UIControlStateNormal];
+    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-MTE", @"MKMUMessageTypeController", @"mu_slotSaveIcon@2x.png") forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);

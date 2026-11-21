@@ -25,12 +25,19 @@
 #import "MKMUGeneralPageModel.h"
 
 #import "MKMUDeviceModeController.h"
-#import "MKMUAuxiliaryController.h"
+#import "MKLoRaAuxiliaryController.h"
 #import "MKLoRaAxisSettingController.h"
 #import "MKLoRaBleSettingsController.h"
 
 #import "MKMUAxisSettingDataModel.h"
 #import "MKMUBleSettingsModel.h"
+
+#import "MKLoRaDownlinkController.h"
+#import "MKMUDownlinkModel.h"
+#import "MKLoRaVibrationController.h"
+#import "MKMUVibrationDataModel.h"
+#import "MKLoRaManDownController.h"
+#import "MKMUManDownDataModel.h"
 
 @interface MKMUGeneralController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -107,7 +114,24 @@ MKTextFieldCellDelegate>
     }
     if (indexPath.section == 1 && indexPath.row == 0) {
         //Auxiliary Operation
-        MKMUAuxiliaryController *vc = [[MKMUAuxiliaryController alloc] init];
+        NSArray *rows = @[
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"Downlink For Position" tapHandler:^(UIViewController *fromViewController) {
+                MKLoRaDownlinkController *vc = [[MKLoRaDownlinkController alloc] init];
+                vc.protocol = [[MKMUDownlinkModel alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"Shock Detection" tapHandler:^(UIViewController *fromViewController) {
+                MKLoRaVibrationController *vc = [[MKLoRaVibrationController alloc] init];
+                vc.protocol = [[MKMUVibrationDataModel alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+            [MKLoRaAuxiliaryRowModel rowWithTitle:@"ManDown Detection" tapHandler:^(UIViewController *fromViewController) {
+                MKLoRaManDownController *vc = [[MKLoRaManDownController alloc] init];
+                vc.protocol = [[MKMUManDownDataModel alloc] init];
+                [fromViewController.navigationController pushViewController:vc animated:YES];
+            }],
+        ];
+        MKLoRaAuxiliaryController *vc = [[MKLoRaAuxiliaryController alloc] initWithRows:rows];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
@@ -287,7 +311,7 @@ MKTextFieldCellDelegate>
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"General Settings";
-    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-MTE", @"MKMUGeneralController", @"mu_slotSaveIcon.png") forState:UIControlStateNormal];
+    [self.rightButton setImage:LOADICON(@"MKLoRaWAN-MTE", @"MKMUGeneralController", @"mu_slotSaveIcon@2x.png") forState:UIControlStateNormal];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);

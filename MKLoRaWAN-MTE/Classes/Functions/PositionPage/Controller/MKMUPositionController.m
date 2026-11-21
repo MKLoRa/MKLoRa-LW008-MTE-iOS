@@ -26,7 +26,8 @@
 #import "MKFilterBleFixController.h"
 #import "MKMUBleFixDataModel.h"
 #import "MKMULCGpsFixController.h"
-#import "MKMUOutdoorFixController.h"
+#import "MKLoRaOutdoorFixController.h"
+#import "MKMUOutdoorFixModel.h"
 
 @interface MKMUPositionController ()<UITableViewDelegate,
 UITableViewDataSource,
@@ -111,7 +112,8 @@ mk_textSwitchCellDelegate>
     }
     if (indexPath.section == 2 && indexPath.row == 0) {
         //BLE&GPS
-        MKMUOutdoorFixController *vc = [[MKMUOutdoorFixController alloc] init];
+        MKLoRaOutdoorFixController *vc = [[MKLoRaOutdoorFixController alloc] init];
+        vc.protocol = [[MKMUOutdoorFixModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }

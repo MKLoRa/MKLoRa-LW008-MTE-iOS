@@ -12,6 +12,7 @@
 
 #import "MKMUInterface.h"
 #import "MKMUInterface+MKMUConfig.h"
+#import "MKMUMessageTypeController.h"
 
 @interface MKMULoRaAppSettingModel ()
 
@@ -148,6 +149,11 @@
         _readQueue = dispatch_queue_create("LoRaAppSettingQueue", DISPATCH_QUEUE_SERIAL);
     }
     return _readQueue;
+}
+
+- (void)pushToMessageTypePageFromController:(UIViewController *)controller {
+    MKMUMessageTypeController *vc = [[MKMUMessageTypeController alloc] init];
+    [controller.navigationController pushViewController:vc animated:YES];
 }
 
 @end
