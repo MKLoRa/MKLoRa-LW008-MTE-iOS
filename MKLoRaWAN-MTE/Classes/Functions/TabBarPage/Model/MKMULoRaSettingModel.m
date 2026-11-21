@@ -248,9 +248,6 @@
 
 #pragma mark - public method
 - (NSInteger)currentRegion {
-    if (self.platform == 0) {
-        return self.region;
-    }
     NSInteger region = self.deviceRegion;
     return (region >= 2 ? region + 3 : region);
 }
@@ -259,7 +256,7 @@
 - (NSInteger)deviceRegion {
     if (self.platform == 0) {
         //Third Party NS
-        return [self exchangeRegion:self.region];
+        return self.region;
     }
     //MOKO IoT DM
     if (self.region == 0) {
@@ -281,7 +278,7 @@
 - (NSArray <NSString *>*)RegionList {
     if (self.platform == 0) {
         //Third Party NS
-        return @[@"AS923",@"AU915",@"CN470",@"CN779",@"EU433",@"EU868",@"KR920",@"IN865",@"US915",@"RU864",@"AS923-1",@"AS923-2",@"AS923-3",@"AS923-4"];
+        return @[@"AS923",@"AU915",@"EU868",@"KR920",@"IN865",@"US915",@"RU864",@"AS923-1",@"AS923-2",@"AS923-3",@"AS923-4"];
     }
     //MOKO IoT DM
     return @[@"AS923",@"EU868",@"US915 FSB1",@"US915 FSB2",@"AU915 FSB1",@"AU915 FSB2"];
@@ -403,7 +400,7 @@
     [MKMUInterface mu_readLorawanRegionWithSucBlock:^(id  _Nonnull returnData) {
         success = YES;
         NSInteger region = [returnData[@"result"][@"region"] integerValue];
-        self.region = self.platform == 0 ? region : [self exchangeRegion:region];
+        self.region = [self exchangeRegion:region];
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
         dispatch_semaphore_signal(self.semaphore);
@@ -782,7 +779,7 @@
         }
     }
     if (self.platform == 0) {
-        if (self.region < 0 || self.region > 13) {
+        if (self.region < 0 || self.region > 10) {
             return NO;
         }
     }else {
