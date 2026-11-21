@@ -411,11 +411,7 @@
 
 - (BOOL)configRegion {
     __block BOOL success = NO;
-    NSInteger region = self.deviceRegion;
-    if (region > 1) {
-        region = region + 3;
-    }
-    [MKMUInterface mu_configRegion:region sucBlock:^{
+    [MKMUInterface mu_configRegion:self.deviceRegion sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {
