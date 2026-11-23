@@ -32,7 +32,9 @@
 
 #import "MKMUDeviceSettingModel.h"
 
-#import "MKMUSynDataController.h"
+#import "MKLoRaSynDataController.h"
+
+#import "MKMUSynDataModel.h"
 #import "MKMUIndicatorSettingsController.h"
 #import "MKMUDeviceInfoController.h"
 #import "MKMUOnOffSettingsController.h"
@@ -121,7 +123,8 @@ MKTextFieldCellDelegate>
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
     if (indexPath.section == 0 && indexPath.row == 0) {
         //Local Data Sync
-        MKMUSynDataController *vc = [[MKMUSynDataController alloc] init];
+        MKLoRaSynDataController *vc = [[MKLoRaSynDataController alloc] init];
+        vc.protocol = [[MKMUSynDataModel alloc] init];
         [self.navigationController pushViewController:vc animated:YES];
         return;
     }
