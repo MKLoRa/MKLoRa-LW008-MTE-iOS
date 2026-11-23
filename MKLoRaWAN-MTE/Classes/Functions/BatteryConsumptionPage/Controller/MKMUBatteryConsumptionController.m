@@ -237,7 +237,7 @@ MKButtonMsgCellDelegate>
 #pragma mark - UI
 - (void)loadSubViews {
     self.defaultTitle = @"Battery Consumption Information";
-    [self setNavTitleFont:MKFont(15.f)];
+    [self setNavTitleFont:MKFont(11.f)];
     [self.view addSubview:self.tableView];
     [self.tableView mas_makeConstraints:^(MASConstraintMaker *make) {
         make.left.mas_equalTo(0);
