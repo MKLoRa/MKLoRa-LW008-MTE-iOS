@@ -75,6 +75,10 @@
     });
 }
 
+- (void)configDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
+    [self configData:self.pointList sucBlock:sucBlock failedBlock:failedBlock];
+}
+
 #pragma mark - interface
 - (BOOL)readStrategy {
     __block BOOL success = NO;
@@ -131,7 +135,7 @@
         [tempModel updateWithModel:model];
         [tempList addObject:tempModel];
     }
-    [MKMUInterface mu_configTimingModeReportingTimePoint:tempList sucBlock:^{
+    [MKMUInterface mu_configTimingModeReportingTimePoint:(NSArray<mk_mu_timingModeReportingTimePointProtocol> *)tempList sucBlock:^{
         success = YES;
         dispatch_semaphore_signal(self.semaphore);
     } failedBlock:^(NSError * _Nonnull error) {

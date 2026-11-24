@@ -32,7 +32,7 @@ NS_ASSUME_NONNULL_BEGIN
  */
 @property (nonatomic, assign)NSInteger strategy;
 
-@property (nonatomic, strong)NSArray <MKMUTimeSegmentedTimePeriodModel *>*pointList;
+@property (nonatomic, strong)NSArray <MKLoRaTimeSegmentedTimePeriodModel *>*pointList;
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 

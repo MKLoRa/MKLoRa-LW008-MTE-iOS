@@ -8,12 +8,12 @@
 
 #import <Foundation/Foundation.h>
 
-#import "MKMTEFilterByRawDataProtocol.h"
+#import "MKFilterByRawDataProtocol.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
-/// 实现 MKMTEFilterByRawDataProtocol 的业务 Model
-@interface MKMUFilterByRawDataModel : NSObject <MKMTEFilterByRawDataProtocol>
+/// 实现 MKFilterByRawDataProtocol 的业务 Model
+@interface MKMUFilterByRawDataModel : NSObject <MKFilterByRawDataProtocol>
 
 @property (nonatomic, assign)BOOL iBeacon;
 
@@ -40,6 +40,8 @@ NS_ASSUME_NONNULL_BEGIN
 @property (nonatomic, assign)BOOL tof;
 
 @property (nonatomic, assign)BOOL other;
+
+@property (nonatomic, assign)BOOL nanoBeacon;
 
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock;
 
