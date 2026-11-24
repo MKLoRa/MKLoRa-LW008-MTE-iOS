@@ -270,6 +270,14 @@
     return [self txPowerValues];
 }
 
+- (CGFloat)bleSettingsPageTxPowerRowHeight {
+    return 85.f;
+}
+
+- (NSString *)bleSettingsPageTxPowerNoteText {
+    return @"(-40,-20,-16,-12,-8,-4,0,+3,+4)";
+}
+
 #pragma mark - Private method
 
 - (NSArray<NSString *> *)txPowerValues {
