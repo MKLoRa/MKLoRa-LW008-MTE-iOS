@@ -39,18 +39,8 @@
     return @"Bluetooth Fix";
 }
 
-
-/// MTE 硬件不支持 Scanning Type/PHY，固定为 1M PHY (BLE 4.x)
-- (NSInteger)phy {
-    return 0;
-}
-
 - (NSArray<NSString *> *)priorityDataList {
     return @[@"Time Priority", @"RSSI Priority"];
-}
-
-- (NSArray<NSString *> *)phyDataList {
-    return @[@"1M PHY (BLE 4.x)"];
 }
 
 - (NSArray<NSString *> *)relationshipDataList {
@@ -68,10 +58,6 @@
 
 - (void)priorityChanged:(NSInteger)dataListIndex {
     self.priority = dataListIndex;
-}
-
-- (void)phyChanged:(NSInteger)dataListIndex {
-    // MTE 硬件不支持 PHY 切换，忽略
 }
 
 - (void)rssiSliderValueChanged:(NSInteger)value {

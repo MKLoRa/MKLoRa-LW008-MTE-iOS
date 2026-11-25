@@ -65,6 +65,11 @@
     });
 }
 
+#pragma mark - MKLoRaLCGpsFixPageProtocol
+- (NSString *)pdopRangeText {
+    return @"25 ~ 100";
+}
+
 #pragma mark - interfae
 - (BOOL)readPositioningTimeout {
     __block BOOL success = NO;

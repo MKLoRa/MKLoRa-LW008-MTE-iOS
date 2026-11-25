@@ -23,6 +23,10 @@
 
 @implementation MKMUVibrationDataModel
 
+- (NSArray <NSNumber *> *)textFieldOrder {
+    return @[@2, @0, @1];
+}
+
 - (void)readDataWithSucBlock:(void (^)(void))sucBlock failedBlock:(void (^)(NSError *error))failedBlock {
     dispatch_async(self.readQueue, ^{
         if (![self readVibrationDetection]) {
